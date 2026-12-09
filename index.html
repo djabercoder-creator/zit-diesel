@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ZIT DIESEL® — حقن الديزل · تمنراست والجزائر العاصمة</title>
   <meta name="description" content="إصلاح وضبط أنظمة حقن الديزل للسيارات والشاحنات. ثلاثة فروع في تمنراست والجزائر العاصمة. اتصلوا بنا أو راسلونا على واتساب.">
-  <meta name="theme-color" content="#08090b">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#fdcc02">
+  <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=yes">
 
   <meta property="og:type" content="website">
@@ -14,9 +14,12 @@
   <meta property="og:title" content="ZIT DIESEL® — شريككم في عالم السيارات">
   <meta property="og:description" content="إصلاح وضبط أنظمة حقن الديزل. تمنراست والجزائر العاصمة.">
   <meta property="og:url" content="https://zitdiesel.com/">
-  <meta property="og:image" content="https://zitdiesel.com/assets/img/logo.png">
+  <meta property="og:image" content="https://djabercoder-creator.github.io/zit-diesel/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ar_DZ">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://djabercoder-creator.github.io/zit-diesel/assets/img/og.jpg">
 
   <link rel="canonical" href="https://zitdiesel.com/">
   <link rel="icon" href="assets/img/logo.png" type="image/png">
@@ -91,37 +94,45 @@
 
   <a class="skip-link" href="#main" data-i18n="a11y.skip">انتقل إلى المحتوى</a>
 
-  <main id="main" class="wrap">
+  <main id="main">
 
-    <!-- ====================== البطاقة / الهيرو ====================== -->
+    <!-- ====================== الغلاف + الهيرو ====================== -->
     <header class="hero" aria-labelledby="brand-title">
-      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <figure class="hero__cover">
+          <img data-cover src="assets/img/cover.jpg" srcset="assets/img/cover-900.jpg 900w, assets/img/cover.jpg 1774w" sizes="(max-width: 700px) 100vw, 660px" alt="غلاف ZIT DIESEL — خبرة في حقن الديزل، جودة وأداء، وقطع أصلية." width="1774" height="887" fetchpriority="high" decoding="async">
+        </figure>
 
-      <div class="plate">
-        <img class="plate__logo" data-logo src="assets/img/logo.png" alt="شعار ZIT DIESEL" width="656" height="368" fetchpriority="high" decoding="async">
-      </div>
+        <div class="hero__inner">
+          <h1 class="sr-only" id="brand-title"><span data-brand-name>ZIT DIESEL</span><span data-brand-mark>®</span></h1>
 
-      <h1 class="wordmark" id="brand-title"><span data-brand-name>ZIT DIESEL</span><span class="reg" data-brand-mark>®</span></h1>
+          <div class="plate">
+            <img class="plate__logo" data-logo src="assets/img/logo.png" alt="شعار ZIT DIESEL" width="700" height="667" fetchpriority="high" decoding="async">
+          </div>
 
-      <p class="tagline" data-tagline>شريككم في عالم السيارات</p>
-      <p class="hero__desc" data-description></p>
+          <p class="tagline" data-tagline>شريككم في عالم السيارات</p>
+          <p class="hero__desc" data-description></p>
 
-      <p class="hero__meta">
-        <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
-        <span data-hero-meta></span>
-      </p>
+          <p class="hero__meta">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+            <span data-hero-meta></span>
+          </p>
 
-      <div class="hero__actions">
-        <a class="btn btn--accent" href="#phones">
-          <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
-          <span data-i18n="hero.ctaCall">اتصل الآن</span>
-        </a>
-        <a class="btn btn--ghost" data-site-link href="https://zitdiesel.com/" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>
-          <span data-i18n="hero.ctaSite">زيارة الموقع</span>
-        </a>
+          <div class="hero__actions">
+            <a class="btn btn--dark" href="#phones">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+              <span data-i18n="hero.ctaCall">اتصل الآن</span>
+            </a>
+            <a class="btn btn--outline" data-site-link href="https://zitdiesel.com/" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>
+              <span data-i18n="hero.ctaSite">زيارة الموقع</span>
+            </a>
+          </div>
+        </div>
       </div>
     </header>
+
+    <div class="wrap">
 
     <!-- ====================== الهواتف ====================== -->
     <section class="section" id="phones" aria-labelledby="phones-title">
@@ -142,6 +153,7 @@
       <div class="branch-list" data-agencies></div>
     </section>
 
+    </div>
   </main>
 
   <!-- ====================== التذييل ====================== -->

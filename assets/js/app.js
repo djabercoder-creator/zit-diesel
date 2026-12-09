@@ -157,26 +157,24 @@
     CFG.socials
       .filter(function (social) { return social.enabled && social.url; })
       .forEach(function (social, index) {
-        var link = el("a", "link-row reveal");
+        var link = el("a", "link-tile reveal");
         link.href = social.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.style.setProperty("--d", index * 50 + "ms");
-        link.setAttribute("aria-label", social.label + (social.handle ? " — " + social.handle : "") + " (" + t("a11y.external") + ")");
 
-        var iconBox = el("span", "link-row__icon");
+        var iconBox = el("span", "link-tile__icon");
         iconBox.innerHTML = icon(social.icon);
 
-        var text = el("span", "link-row__text");
-        text.appendChild(el("span", "link-row__label", social.label));
-        if (social.handle) text.appendChild(el("span", "link-row__handle", social.handle));
-
-        var arrow = el("span", "link-row__arrow");
-        arrow.innerHTML = icon("arrow-ur");
-
         link.appendChild(iconBox);
-        link.appendChild(text);
+        link.appendChild(el("span", "link-tile__label", social.label));
+        if (social.handle) link.appendChild(el("span", "link-tile__handle", social.handle));
+        link.appendChild(el("span", "sr-only", " (" + t("a11y.external") + ")"));
+
+        var arrow = el("span", "link-tile__arrow");
+        arrow.innerHTML = icon("arrow-ur");
         link.appendChild(arrow);
+
         host.appendChild(link);
       });
   }
@@ -214,7 +212,7 @@
 
       var phone = el("a", "branch__phone");
       phone.href = telHref(branch.phone);
-      phone.setAttribute("aria-label", t("a11y.callBranch", { branch: branchAria(branch) }));
+      phone.setAttribute("aria-label", t("a11y.callBranch", { branch: branchAria(branch) }) + " — " + (branch.phoneDisplay || branch.phone));
       phone.innerHTML = icon("phone");
       var phoneNumber = document.createElement("span");
       phoneNumber.dir = "ltr";
@@ -235,7 +233,7 @@
       maps.href = mapsHref(branch);
       maps.target = "_blank";
       maps.rel = "noopener noreferrer";
-      maps.setAttribute("aria-label", t("a11y.openMaps", { branch: branchAria(branch) }));
+      maps.setAttribute("aria-label", t("agencies.maps") + " — " + t("a11y.openMaps", { branch: branchAria(branch) }));
       maps.innerHTML = icon("map");
       maps.appendChild(el("span", null, t("agencies.maps")));
 
@@ -265,6 +263,16 @@
     setMeta("property", "og:title", CFG.brand.name + CFG.brand.mark + " — " + CFG.brand.tagline);
     setMeta("property", "og:description", CFG.meta.description);
     setMeta("property", "og:url", CFG.siteUrl);
+
+    var cover = $("[data-cover]");
+    if (cover && CFG.cover && CFG.cover.src) {
+      cover.src = CFG.cover.src;
+      cover.alt = CFG.cover.alt || "";
+      if (CFG.cover.small) {
+        cover.srcset = CFG.cover.small + " 900w, " + CFG.cover.src + " 1774w";
+        cover.sizes = "(max-width: 700px) 100vw, 660px";
+      }
+    }
 
     $$("[data-brand-name]").forEach(function (node) { node.textContent = CFG.brand.name; });
     $$("[data-brand-mark]").forEach(function (node) { node.textContent = CFG.brand.mark || ""; });
