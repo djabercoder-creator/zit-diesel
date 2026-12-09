@@ -2,6 +2,8 @@
 
 صفحة بسيطة بالعربية فقط: شعار، تعريف قصير، أرقام الهاتف، روابط التواصل، وفروع مع خرائط Google.
 
+**النسخة المنشورة:** https://djabercoder-creator.github.io/zit-diesel/
+
 ## الملفات
 
 ```
@@ -26,7 +28,12 @@ assets/img/logo.png     الشعار (يُستعمل كما هو)
 
 ## النشر
 
-ارفع الملفات كما هي إلى أي استضافة ثابتة (شبكة، CNAME، Netlify، GitHub Pages…). لا يوجد خادم أو قاعدة بيانات. لتشغيل نسخة محلية:
+الصفحة منشورة عبر **GitHub Pages** من المستودع:
+https://github.com/djabercoder-creator/zit-diesel
+
+كل `git push` إلى فرع `main` يعيد النشر تلقائيًا خلال دقيقة تقريبًا. الإعدادات: `Settings → Pages → Deploy from a branch → main / (root)`.
+
+يمكن أيضًا رفع الملفات كما هي إلى أي استضافة ثابتة أخرى (Netlify، Cloudflare Pages…). لا يوجد خادم أو قاعدة بيانات. لتشغيل نسخة محلية:
 
 ```bash
 npx serve .
