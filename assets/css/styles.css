@@ -163,10 +163,6 @@ button {
   position: relative;
   width: min(322px, 78vw);
   margin-inline: auto;
-  padding: 9px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 34px 70px -34px #000, 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .plate::after {
@@ -180,9 +176,11 @@ button {
 }
 
 .plate__logo {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 9px;
+  border-radius: 18px;
+  box-shadow: 0 34px 70px -34px #000, 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .wordmark {
